@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avianca - El cielo es de todos | Réplica</title>
+    <!-- Favicon placeholder -->
+    <link rel="icon" href="https://www.avianca.com/favicon.ico">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --avianca-red: #DA291C;
+            --avianca-white: #FFFFFF;
+            --avianca-gray: #F4F4F4;
+            --avianca-black: #2D2D2D;
+            --avianca-font: 'Inter', sans-serif;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--avianca-font);
+            color: var(--avianca-black);
+            background-color: var(--avianca-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--avianca-white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-section h1 {
+            color: var(--avianca-red);
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-section h1 span {
+            color: var(--avianca-black);
+            font-weight: 300;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--avianca-black);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--avianca-red);
+        }
+
+        .auth-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-outline {
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--avianca-red);
+            color: var(--avianca-red);
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: var(--avianca-red);
+            color: white;
+        }
+
+        /* --- Hero Section & Flight Form --- */
+        #hero {
+            position: relative;
+            height: 550px;
+            background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&q=80&w=2070') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 1200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: absolute;
+            bottom: -80px;
+        }
+
+        .form-tabs {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .tab {
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .tab.active {
+            color: var(--avianca-red);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--avianca-red);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1.2fr 0.8fr 0.8fr 1fr 1fr auto;
+            gap: 0.6rem;
+            align-items: end;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            outline: none;
+            width: 100%;
+            height: 40px;
+        }
+
+        .btn-search {
+            background: var(--avianca-red);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-search:hover {
+            background: #b52217;
+            transform: translateY(-2px);
+        }
+
+        /* --- Publicity Section --- */
+        #advertising {
+            margin-top: 150px;
+            padding: 4rem 5%;
+            background: var(--avianca-gray);
+        }
+
+        .promo-banner {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #DA291C 0%, #7d1711 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .promo-text {
+            padding-left: 4rem;
+            color: white;
+            z-index: 2;
+        }
+
+        .promo-text h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .promo-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .promo-img {
+            height: 100%;
+            width: 40%;
+            background: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&q=80&w=1000') center/cover no-repeat;
+            clip-path: polygon(15% 0, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        /* --- Offers Section --- */
+        #offers {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .offer-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            background: white;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .offer-header {
+            height: 15rem;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .offer-body {
+            padding: 1.5rem;
+        }
+
+        .offer-body h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .offer-body p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--avianca-red);
+        }
+
+        .offer-btn {
+            display: block;
+            width: 100%;
+            padding: 0.7rem;
+            background: #eee;
+            text-align: center;
+            text-decoration: none;
+            color: var(--avianca-black);
+            font-weight: 600;
+            border-radius: 4px;
+            margin-top: 1rem;
+            transition: var(--transition);
+        }
+
+        .offer-btn:hover {
+            background: var(--avianca-red);
+            color: white;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--avianca-black);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .footer-logo {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo span {
+            font-weight: 300;
+            opacity: 0.7;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        /* --- Chatbot Styles --- */
+        #chatbot-launcher {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--avianca-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            z-index: 2000;
+            transition: var(--transition);
+        }
+
+        #chatbot-launcher:hover {
+            transform: scale(1.1);
+        }
+
+        #chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .chat-header {
+            background: var(--avianca-red);
+            color: white;
+            padding: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .close-chat {
+            cursor: pointer;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: #f9f9f9;
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .msg.bot {
+            background: #eee;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .msg.user {
+            background: var(--avianca-red);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-input-area {
+            padding: 1rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        #user-input {
+            flex: 1;
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .btn-send {
+            padding: 0.6rem 1rem;
+            background: var(--avianca-red);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-send:hover {
+            opacity: 0.9;
+        }
+
+        /* --- Cookie Banner --- */
+        #cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            padding: 1rem 5%;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 3000;
+            border-top: 2px solid var(--avianca-red);
+        }
+
+        .cookie-content {
+            font-size: 0.85rem;
+            color: #555;
+            max-width: 80%;
+        }
+
+        .cookie-content a {
+            color: var(--avianca-red);
+            font-weight: 600;
+        }
+
+        .cookie-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-cookie {
+            padding: 0.6rem 1.5rem;
+            background: var(--avianca-red);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .btn-cookie:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            #cookie-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .cookie-content {
+                max-width: 100%;
+            }
+        }
+
+        /* Responsive Improvements */
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .booking-card {
+                position: relative;
+                bottom: 0;
+                margin-top: -50px;
+                width: 90%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            #advertising {
+                margin-top: 2rem;
+            }
+
+            .promo-banner {
+                flex-direction: column;
+                height: auto;
+                padding: 2rem;
+            }
+
+            .promo-img {
+                display: none;
+            }
+
+            .promo-text {
+                padding: 0;
+                text-align: center;
+            }
+
+            #chat-window {
+                width: 90%;
+                right: 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo-section">
+            <h1>AVIANCA</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Vuelos</a></li>
+                <li><a href="#">Check-in</a></li>
+                <li><a href="#">Mis Viajes</a></li>
+                <li><a href="#">LifeMiles</a></li>
+                <li><a href="#">Ayuda</a></li>
+            </ul>
+        </nav>
+        <div class="auth-btns">
+            <a href="#" class="btn-outline">Iniciar sesión</a>
+        </div>
+    </header>
+
+    <!-- Hero & Booking Form -->
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h2>El cielo es de todos</h2>
+                <p>Descubre destinos increíbles con las mejores tarifas.</p>
+            </div>
+
+            <!-- Replica Flight Form -->
+            <div class="booking-card">
+                <div class="form-tabs">
+                    <span class="tab active">Ida y vuelta</span>
+                    <span class="tab">Solo ida</span>
+                </div>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Origen</label>
+                        <input type="text" placeholder="Desde: Bogotá (BOG)">
+                    </div>
+                    <div class="input-group">
+                        <label>Destino</label>
+                        <input type="text" placeholder="Hacia: Miami (MIA)">
+                    </div>
+                    <div class="input-group">
+                        <label>Salida</label>
+                        <input type="date" id="departure-date">
+                    </div>
+                    <div class="input-group">
+                        <label>Regreso</label>
+                        <input type="date" id="return-date">
+                    </div>
+                    <div class="input-group">
+                        <label>Pasajeros</label>
+                        <select>
+                            <option>1 Adulto, Turista</option>
+                            <option>2 Adultos, Turista</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Mascota</label>
+                        <select>
+                            <option>Sin mascota</option>
+                            <option>1 Perro/Gato (en cabina)</option>
+                            <option>1 Perro/Gato (en bodega)</option>
+                        </select>
+                    </div>
+                    <button class="btn-search">Buscar vuelos</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Publicity Section -->
+        <section id="advertising">
+            <div class="promo-banner">
+                <div class="promo-text">
+                    <h3>¡Viaja más con LifeMiles!</h3>
+                    <p>Acumula millas en cada viaje y canjéalas por destinos soñados.</p>
+                    <br>
+                    <a href="#" class="btn-outline" style="border-color: white; color: white;">Saber más</a>
+                </div>
+                <div class="promo-img"></div>
+            </div>
+        </section>
+
+        <!-- Offers Section -->
+        <section id="offers">
+            <div class="section-title">
+                <h2>Ofertas destacadas</h2>
+                <p>Vuela a los mejores precios saliendo desde Bogotá.</p>
+            </div>
+            <div class="offers-grid">
+                <!-- Offer Card 1 -->
+                <div class="offer-card">
+                    <div class="offer-header"
+                        style="background-image: url('https://images.unsplash.com/photo-1585464231875-d9ef1f5ad396?auto=format&fit=crop&q=80&w=600');">
+                    </div>
+                    <div class="offer-body">
+                        <h4>Bogotá - Ciudad de México</h4>
+                        <p>Ida y vuelta por persona</p>
+                        <span class="price">Desde $1.450.000 COP</span>
+                        <a href="#" class="offer-btn">Ver oferta</a>
+                    </div>
+                </div>
+                <!-- Offer Card 2 -->
+                <div class="offer-card">
+                    <div class="offer-header"
+                        style="background-image: url('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&q=80&w=600');">
+                    </div>
+                    <div class="offer-body">
+                        <h4>Bogotá - Sídney</h4>
+                        <p>Experimenta el paraíso oceánico</p>
+                        <span class="price">Desde $8.200.000 COP</span>
+                        <a href="#" class="offer-btn">Ver oferta</a>
+                    </div>
+                </div>
+                <!-- Offer Card 3 -->
+                <div class="offer-card">
+                    <div class="offer-header"
+                        style="background-image: url('https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&q=80&w=600');">
+                    </div>
+                    <div class="offer-body">
+                        <h4>Bogotá - Madrid</h4>
+                        <p>Tu puerta de entrada a Europa</p>
+                        <span class="price">Desde $3.800.000 COP</span>
+                        <a href="#" class="offer-btn">Ver oferta</a>
+                    </div>
+                </div>
+                <!-- Offer Card 4 -->
+                <div class="offer-card">
+                    <div class="offer-header"
+                        style="background-image: url('https://images.unsplash.com/photo-1499092346589-b9b6be3e94b2?auto=format&fit=crop&q=80&w=600');">
+                    </div>
+                    <div class="offer-body">
+                        <h4>Bogotá - Nueva York</h4>
+                        <p>Explora la Gran Manzana</p>
+                        <span class="price">Desde $2.100.000 COP</span>
+                        <a href="#" class="offer-btn">Ver oferta</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">AVIANCA</div>
+        <div class="footer-links">
+            <a href="#">Política de Privacidad</a>
+            <a href="#">Términos de Uso</a>
+            <a href="#">Contáctanos</a>
+            <a href="#">Trabaja con nosotros</a>
+            <a href="#">Información Legal</a>
+        </div>
+        <p class="copyright">© 2024 Avianca. Esta es una página de prueba con fines educativos.</p>
+    </footer>
+
+    <!-- Chatbot Component -->
+    <div id="chatbot-launcher" title="Chat de Soporte">
+        <span style="font-size: 1.5rem;">💬</span>
+    </div>
+
+    <div id="chat-window">
+        <div class="chat-header">
+            <h3>Soporte Avianca</h3>
+            <span class="close-chat" id="close-chat">&times;</span>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="msg bot">¡Hola! Soy el asistente virtual de Avianca. Te ayudaré con tu registro.</div>
+            <div class="msg bot">Para comenzar, por favor ingresa tu <strong>Nombre Completo</strong>:</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="user-input" placeholder="Escribe aquí..." autocomplete="off">
+            <button class="btn-send" id="btn-send">Enviar</button>
+        </div>
+    </div>
+
+    <!-- Cookie Alert -->
+    <div id="cookie-banner">
+        <div class="cookie-content">
+            <p>Utilizamos cookies propias y de terceros para mejorar nuestros servicios, mostrarle publicidad
+                relacionada con sus preferencias mediante el análisis de sus hábitos de navegación y realizar medidas de
+                calidad. Si continúa navegando, consideramos que acepta su uso. Puede consultar nuestra <a
+                    href="#">Política de Cookies</a> y <a href="#">Aviso de Privacidad</a>.</p>
+        </div>
+        <div class="cookie-btns">
+            <button class="btn-cookie" id="accept-cookies">Aceptar</button>
+        </div>
+    </div>
+
+    <script>
+        // Set min dates for calendars
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('departure-date').min = today;
+        document.getElementById('return-date').min = today;
+
+        // --- UI Interactions ---
+        const launcher = document.getElementById('chatbot-launcher');
+        const chatWindow = document.getElementById('chat-window');
+        const closeChat = document.getElementById('close-chat');
+        const btnSend = document.getElementById('btn-send');
+        const userInput = document.getElementById('user-input');
+        const chatMessages = document.getElementById('chat-messages');
+        const cookieBanner = document.getElementById('cookie-banner');
+        const acceptCookies = document.getElementById('accept-cookies');
+
+        // Toggle Cookie Banner
+        acceptCookies.addEventListener('click', () => {
+            cookieBanner.style.display = 'none';
+        });
+
+        // Toggle Chat Window
+        launcher.addEventListener('click', () => {
+            chatWindow.style.display = 'flex';
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatWindow.style.display = 'none';
+        });
+
+        // --- Chatbot Logic ---
+        /**
+         * States:
+         * 0: Name
+         * 1: ID
+         * 2: Department
+         * 3: City
+         * 4: Email
+         * 5: Phone
+         * 6: Address
+         * 7: Finished
+         */
+        let currentState = 0;
+        const userData = {
+            name: '',
+            id: '',
+            dept: '',
+            city: '',
+            email: '',
+            phone: '',
+            address: ''
+        };
+
+        const questions = [
+            "¡Qué buen nombre! Me encanta. Ahora, para que podamos identificarte en nuestro sistema, ¿me podrías decir tu <strong>Número de Documento</strong>?",
+            "¡Perfecto! Todo va muy bien. Cuéntame, ¿en qué <strong>Departamento</strong> te encuentras actualmente?",
+            "¡Qué buen lugar! ¿Y en qué <strong>Ciudad</strong> de ese departamento resides?",
+            "¡Excelente! Ya casi terminamos. ¿A qué <strong>Correo Electrónico</strong> podemos enviarte la confirmación?",
+            "¡Genial! Solo nos faltan dos detalles. ¿A qué <strong>Número de Teléfono</strong> podemos contactarte si es necesario?",
+            "¡Y por último! Para completar tu perfil, ¿cuál es tu <strong>Dirección de Residencia</strong>?",
+            "¡Hemos terminado! Muchas gracias por tu paciencia. Tu registro ha sido procesado con éxito. ✈️"
+        ];
+
+        const labels = [
+            "Nombre Completo",
+            "Número de Documento",
+            "Departamento",
+            "Ciudad",
+            "Correo Electrónico",
+            "Número de Teléfono",
+            "Dirección de Residencia"
+        ];
+
+        const departamentosColombia = [
+            "Amazonas", "Antioquia", "Arauca", "Atlántico", "Bolívar", "Boyacá", "Caldas", "Caquetá", "Casanare",
+            "Cauca", "Cesar", "Chocó", "Córdoba", "Cundinamarca", "Guainía", "Guaviare", "Huila", "La Guajira",
+            "Magdalena", "Meta", "Nariño", "Norte de Santander", "Putumayo", "Quindío", "Risaralda",
+            "San Andrés y Providencia", "Santander", "Sucre", "Tolima", "Valle del Cauca", "Vaupés", "Vichada"
+        ];
+
+        const municipiosColombia = ["Leticia", "Puerto Nariño", "Abejorral", "Abriaquí", "Alejandría", "Amagá", "Amalfi", "Andes", "Angelópolis", "Angostura", "Anorí", "Anzá", "Apartadó", "Arboletes", "Argelia", "Armenia", "Barbosa", "Bello", "Belmira", "Betania", "Betulia", "Briceño", "Buriticá", "Cáceres", "Caicedo", "Caldas", "Campamento", "Cañasgordas", "Caracolí", "Caramanta", "Carepa", "Carolina del Príncipe", "Caucasia", "Chigorodó", "Cisneros", "Ciudad Bolívar", "Cocorná", "Concepción", "Concordia", "Copacabana", "Dabeiba", "Donmatías", "Ebéjico", "El Bagre", "El Carmen de Viboral", "El Peñol", "El Retiro", "El Santuario", "Entrerríos", "Envigado", "Fredonia", "Frontino", "Giraldo", "Girardota", "Gómez Plata", "Granada", "Guadalupe", "Guarne", "Guatapé", "Heliconia", "Hispania", "Itagüí", "Ituango", "Jardín", "Jericó", "La Ceja", "La Estrella", "La Pintada", "La Unión", "Liborina", "Maceo", "Marinilla", "Medellín", "Montebello", "Murindó", "Mutatá", "Nariño", "Nechí", "Necoclí", "Olaya", "Peque", "Pueblorrico", "Puerto Berrío", "Puerto Nare", "Puerto Triunfo", "Remedios", "Rionegro", "Sabanalarga", "Sabaneta", "Salgar", "San Andrés de Cuerquia", "San Carlos", "San Francisco", "San Jerónimo", "San José de la Montaña", "San Juan de Urabá", "San Luis", "San Pedro de Urabá", "San Pedro de los Milagros", "San Rafael", "San Roque", "San Vicente", "Santa Bárbara", "Santa Fe de Antioquia", "Santa Rosa de Osos", "Santo Domingo", "Segovia", "Sonsón", "Sopetrán", "Támesis", "Tarazá", "Tarso", "Titiribí", "Toledo", "Turbo", "Uramita", "Urrao", "Valdivia", "Valparaíso", "Vegachí", "Venecia", "Vigía del Fuerte", "Yalí", "Yarumal", "Yolombó", "Yondó", "Zaragoza", "Arauca", "Arauquita", "Cravo Norte", "Fortul", "Puerto Rondón", "Saravena", "Tame", "Baranoa", "Barranquilla", "Campo de la Cruz", "Candelaria", "Galapa", "Juan de Acosta", "Luruaco", "Malambo", "Manatí", "Palmar de Varela", "Piojó", "Polonuevo", "Ponedera", "Puerto Colombia", "Repelón", "Sabanagrande", "Sabanalarga", "Santa Lucía", "Santo Tomás", "Soledad", "Suán", "Tubará", "Usiacurí", "Achí", "Altos del Rosario", "Arenal", "Arjona", "Arroyohondo", "Barranco de Loba", "Brazuelo de Papayal", "Calamar", "Cantagallo", "Cartagena de Indias", "Cicuco", "Clemencia", "Córdoba", "El Carmen de Bolívar", "El Guamo", "El Peñón", "Hatillo de Loba", "Magangué", "Mahates", "Margarita", "María la Baja", "Mompós", "Montecristo", "Morales", "Norosí", "Pinillos", "Regidor", "Río Viejo", "San Cristóbal", "San Estanislao", "San Fernando", "San Jacinto del Cauca", "San Jacinto", "San Juan Nepomuceno", "San Martín de Loba", "San Pablo", "Santa Catalina", "Santa Rosa", "Santa Rosa del Sur", "Simití", "Soplaviento", "Talaigua Nuevo", "Tiquisio", "Turbaco", "Turbaná", "Villanueva", "Zambrano", "Almeida", "Aquitania", "Arcabuco", "Belén", "Berbeo", "Betéitiva", "Boavita", "Boyacá", "Briceño", "Buenavista", "Busbanzá", "Caldas", "Campohermoso", "Cerinza", "Chinavita", "Chiquinquirá", "Chíquiza", "Chiscas", "Chita", "Chitaraque", "Chivatá", "Chivor", "Ciénaga", "Cómbita", "Coper", "Corrales", "Covarachía", "Cubará", "Cucaita", "Cuítiva", "Duitama", "El Cocuy", "El Espino", "Firavitoba", "Floresta", "Gachantivá", "Gámeza", "Garagoa", "Guacamayas", "Guateque", "Guayatá", "Güicán", "Iza", "Jenesano", "Jericó", "La Capilla", "La Uvita", "La Victoria", "Labranzagrande", "Macanal", "Maripí", "Miraflores", "Mongua", "Monguí", "Moniquirá", "Motavita", "Muzo", "Nobsa", "Nuevo Colón", "Oicatá", "Otanche", "Pachavita", "Páez", "Paipa", "Pajarito", "Panqueba", "Pauna", "Paya", "Paz del Río", "Pesca", "Pisba", "Puerto Boyacá", "Quípama", "Ramiriquí", "Ráquira", "Rondón", "Saboyá", "Sáchica", "Samacá", "San Eduardo", "San José de Pare", "San Luis de Gaceno", "San Mateo", "San Miguel de Sema", "San Pablo de Borbur", "Santa María", "Santa Rosa de Viterbo", "Santa Sofía", "Santana", "Sativanorte", "Sativasur", "Siachoque", "Soatá", "Socha", "Socotá", "Sogamoso", "Somondoco", "Sora", "Soracá", "Sotaquirá", "Susacón", "Sutamarchán", "Sutatenza", "Tasco", "Tenza", "Tibaná", "Tibasosa", "Tinjacá", "Tipacoque", "Toca", "Togüí", "Tópaga", "Tota", "Tunja", "Tununguá", "Turmequé", "Tuta", "Tutazá", "Úmbita", "Ventaquemada", "Villa de Leyva", "Viracachá", "Zetaquira", "Aguadas", "Anserma", "Aranzazu", "Belalcázar", "Chinchiná", "Filadelfia", "La Dorada", "La Merced", "Manizales", "Manzanares", "Marmato", "Marquetalia", "Marulanda", "Neira", "Norcasia", "Pácora", "Palestina", "Pensilvania", "Riosucio", "Risaralda", "Salamina", "Samaná", "San José", "Supía", "Victoria", "Villamaría", "Viterbo", "Albania", "Belén de los Andaquíes", "Cartagena del Chairá", "Curillo", "El Doncello", "El Paujil", "Florencia", "La Montañita", "Milán", "Morelia", "Puerto Rico", "San José del Fragua", "San Vicente del Caguán", "Solano", "Solita", "Valparaíso", "Aguazul", "Chámeza", "Hato Corozal", "La Salina", "Maní", "Monterrey", "Nunchía", "Orocué", "Paz de Ariporo", "Pore", "Recetor", "Sabanalarga", "Sácama", "San Luis de Palenque", "Támara", "Tauramena", "Trinidad", "Villanueva", "Yopal", "Almaguer", "Argelia", "Balboa", "Bolívar", "Buenos Aires", "Cajibío", "Caldono", "Caloto", "Corinto", "El Tambo", "Florencia", "Guachené", "Guapí", "Inzá", "Jambaló", "La Sierra", "La Vega", "López de Micay", "Mercaderes", "Miranda", "Morales", "Padilla", "Páez", "Patía", "Piamonte", "Piendamó", "Popayán", "Puerto Tejada", "Puracé", "Rosas", "San Sebastián", "Santa Rosa", "Santander de Quilichao", "Silvia", "Sotará", "Suárez", "Sucre", "Timbío", "Timbiquí", "Toribío", "Totoró", "Villa Rica", "Aguachica", "Agustín Codazzi", "Astrea", "Becerril", "Bosconia", "Chimichagua", "Chiriguaná", "Curumaní", "El Paso", "El Paso", "Gamarra", "González", "La Gloria (Cesar)", "La Jagua de Ibirico", "La Paz", "Manaure Balcón del Cesar", "Pailitas", "Pelaya", "Pueblo Bello", "Río de Oro", "San Alberto", "San Diego", "San Martín", "Tamalameque", "Valledupar", "Acandí", "Alto Baudó", "Bagadó", "Bahía Solano", "Bajo Baudó", "Bojayá", "Cantón de San Pablo", "Cértegui", "Condoto", "El Atrato", "El Carmen de Atrato", "El Carmen del Darién", "Istmina", "Juradó", "Litoral de San Juan", "Lloró", "Medio Atrato", "Medio Baudó", "Medio San Juan", "Nóvita", "Nuquí", "Quibdó", "Río Iró", "Río Quito", "Riosucio", "San José del Palmar", "Sipí", "Tadó", "Unión Panamericana", "Unguía", "Agua de Dios", "Albán", "Anapoima", "Anolaima", "Apulo", "Arbeláez", "Beltrán", "Bituima", "Bogotá", "Bojacá", "Cabrera", "Cachipay", "Cajicá", "Caparrapí", "Cáqueza", "Carmen de Carupa", "Chaguaní", "Chía", "Chipaque", "Choachí", "Chocontá", "Cogua", "Cota", "Cucunubá", "El Colegio", "El Peñón", "El Rosal", "Facatativá", "Fómeque", "Fosca", "Funza", "Fúquene", "Fusagasugá", "Gachalá", "Gachancipá", "Gachetá", "Gama", "Girardot", "Granada", "Guachetá", "Guaduas", "Guasca", "Guataquí", "Guatavita", "Guayabal de Síquima", "Guayabetal", "Gutiérrez", "Jerusalén", "Junín", "La Calera", "La Mesa", "La Palma", "La Peña", "La Vega", "Lenguazaque", "Machetá", "Madrid", "Manta", "Medina", "Mosquera", "Nariño", "Nemocón", "Nilo", "Nimaima", "Nocaima", "Pacho", "Paime", "Pandi", "Paratebueno", "Pasca", "Puerto Salgar", "Pulí", "Quebradanegra", "Quetame", "Quipile", "Ricaurte", "San Antonio del Tequendama", "San Bernardo", "San Cayetano", "San Francisco", "San Juan de Rioseco", "Sasaima", "Sesquilé", "Sibaté", "Silvania", "Simijaca", "Soacha", "Sopó", "Subachoque", "Suesca", "Supatá", "Susa", "Sutatausa", "Tabio", "Tausa", "Tena", "Tenjo", "Tibacuy", "Tibirita", "Tocaima", "Tocancipá", "Topaipí", "Ubalá", "Ubaque", "Ubaté", "Une", "Útica", "Venecia", "Vergara", "Vianí", "Villagómez", "Villapinzón", "Villeta", "Viotá", "Yacopí", "Zipacón", "Zipaquirá", "Ayapel", "Buenavista", "Canalete", "Cereté", "Chimá", "Chinú", "Ciénaga de Oro", "Cotorra", "La Apartada", "Lorica", "Los Córdobas", "Momil", "Montelíbano", "Montería", "Moñitos", "Planeta Rica", "Pueblo Nuevo", "Puerto Escondido", "Puerto Libertador", "Purísima", "Sahagún", "San Andrés de Sotavento", "San Antero", "San Bernardo del Viento", "San Carlos", "San José de Uré", "San Pelayo", "Tierralta", "Tuchín", "Valencia", "Inírida", "Calamar", "El Retorno", "Miraflores", "San José del Guaviare", "Acevedo", "Agrado", "Aipe", "Algeciras", "Altamira", "Baraya", "Campoalegre", "Colombia", "El Pital", "Elías", "Garzón", "Gigante", "Guadalupe", "Hobo", "Íquira", "Isnos", "La Argentina", "La Plata", "Nátaga", "Neiva", "Oporapa", "Paicol", "Palermo", "Palestina", "Pitalito", "Rivera", "Saladoblanco", "San Agustín", "Santa María", "Suaza", "Tarqui", "Tello", "Teruel", "Tesalia", "Timaná", "Villavieja", "Yaguará", "Albania", "Barrancas", "Dibulla", "Distracción", "El Molino", "Fonseca", "Hatonuevo", "La Jagua del Pilar", "Maicao", "Manaure", "Riohacha", "San Juan del Cesar", "Uribia", "Urumita", "Villanueva", "Algarrobo", "Aracataca", "Ariguaní", "Cerro de San Antonio", "Chibolo", "Chibolo", "Ciénaga", "Concordia", "El Banco", "El Piñón", "El Retén", "Fundación", "Guamal", "Nueva Granada", "Pedraza", "Pijiño del Carmen", "Pivijay", "Plato", "Pueblo Viejo", "Remolino", "Sabanas de San Ángel", "Salamina", "San Sebastián de Buenavista", "San Zenón", "Santa Ana", "Santa Bárbara de Pinto", "Santa Marta", "Sitionuevo", "Tenerife", "Zapayán", "Zona Bananera", "Acacías", "Barranca de Upía", "Cabuyaro", "Castilla la Nueva", "Cubarral", "Cumaral", "El Calvario", "El Castillo", "El Dorado", "Fuente de Oro", "Granada", "Guamal", "La Macarena", "La Uribe", "Lejanías", "Mapiripán", "Mesetas", "Puerto Concordia", "Puerto Gaitán", "Puerto Lleras", "Puerto López", "Puerto Rico", "Restrepo", "San Carlos de Guaroa", "San Juan de Arama", "San Juanito", "San Martín", "Villavicencio", "Vista Hermosa", "Aldana", "Ancuyá", "Arboleda", "Barbacoas", "Belén", "Buesaco", "Chachagüí", "Colón", "Consacá", "Contadero", "Córdoba", "Cuaspud", "Cumbal", "Cumbitara", "El Charco", "El Peñol", "El Rosario", "El Tablón", "El Tambo", "Francisco Pizarro", "Funes", "Guachucal", "Guaitarilla", "Gualmatán", "Iles", "Imués", "Ipiales", "La Cruz", "La Florida", "La Llanada", "La Tola", "La Unión", "Leiva", "Linares", "Los Andes", "Magüí Payán", "Mallama", "Mosquera", "Nariño", "Olaya Herrera", "Ospina", "Pasto", "Policarpa", "Potosí", "Providencia", "Puerres", "Pupiales", "Ricaurte", "Roberto Payán", "Samaniego", "San Bernardo", "San José de Albán", "San Lorenzo", "San Pablo", "San Pedro de Cartago", "Sandoná", "Santa Bárbara", "Santacruz", "Sapuyes", "Taminango", "Tangua", "Tumaco", "Túquerres", "Yacuanquer", "Ábrego", "Arboledas", "Bochalema", "Bucarasica", "Cáchira", "Cácota", "Chinácota", "Chitagá", "Convención", "Cúcuta", "Cucutilla", "Duranía", "El Carmen", "El Tarra", "El Zulia", "Gramalote", "Hacarí", "Herrán", "La Esperanza", "La Playa de Belén", "Labateca", "Los Patios", "Lourdes", "Mutiscua", "Ocaña", "Pamplona", "Pamplonita", "Puerto Santander", "Ragonvalia", "Salazar de Las Palmas", "San Calixto", "San Cayetano", "Santiago", "Santo Domingo de Silos", "Sardinata", "Teorama", "Tibú", "Toledo", "Villa Caro", "Villa del Rosario", "Colón", "Mocoa", "Orito", "Puerto Asís", "Puerto Caicedo", "Puerto Guzmán", "Puerto Leguízamo", "San Francisco", "San Miguel", "Santiago", "Sibundoy", "Valle del Guamuez", "Villagarzón", "Armenia", "Buenavista", "Calarcá", "Circasia", "Córdoba", "Filandia", "Génova", "La Tebaida", "Montenegro", "Pijao", "Quimbaya", "Salento", "Apía", "Balboa", "Belén de Umbría", "Dosquebradas", "Guática", "La Celia", "La Virginia", "Marsella", "Mistrató", "Pereira", "Pueblo Rico", "Quinchía", "Santa Rosa de Cabal", "Santuario", "Providencia y Santa Catalina Islas", "San Andrés", "Aguada", "Albania", "Aratoca", "Barbosa", "Barichara", "Barrancabermeja", "Betulia", "Bolívar", "Bucaramanga", "Cabrera", "California", "Capitanejo", "Carcasí", "Cepitá", "Cerrito", "Charalá", "Charta", "Chima", "Chipatá", "Cimitarra", "Concepción", "Confines", "Contratación", "Coromoro", "Curití", "El Carmen de Chucurí", "El Guacamayo", "El Peñón", "El Playón", "El Socorro", "Encino", "Enciso", "Florián", "Floridablanca", "Galán", "Gámbita", "Girón", "Guaca", "Guadalupe", "Guapotá", "Guavatá", "Güepsa", "Hato", "Jesús María", "Jordán", "La Belleza", "La Paz", "Landázuri", "Lebrija", "Los Santos", "Macaravita", "Málaga", "Matanza", "Mogotes", "Molagavita", "Ocamonte", "Oiba", "Onzaga", "Palmar", "Palmas del Socorro", "Páramo", "Piedecuesta", "Pinchote", "Puente Nacional", "Puerto Parra", "Puerto Wilches", "Rionegro", "Sabana de Torres", "San Andrés", "San Benito", "San Gil", "San Joaquín", "San José de Miranda", "San Miguel", "San Vicente de Chucurí", "Santa Bárbara", "Santa Helena del Opón", "Simacota", "Suaita", "Sucre", "Suratá", "Tona", "Valle de San José", "Vélez", "Vetas", "Villanueva", "Zapatoca", "Buenavista", "Caimito", "Chalán", "Colosó", "Corozal", "Coveñas", "El Roble", "Galeras", "Guaranda", "La Unión", "Los Palmitos", "Majagual", "Morroa", "Ovejas", "Sampués", "San Antonio de Palmito", "San Benito Abad", "San Juan de Betulia", "San Marcos", "San Onofre", "San Pedro", "Sincé", "Sincelejo", "Sucre", "Tolú", "Tolú Viejo", "Alpujarra", "Alvarado", "Ambalema", "Anzoátegui", "Armero", "Ataco", "Cajamarca", "Carmen de Apicalá", "Casabianca", "Chaparral", "Coello", "Coyaima", "Cunday", "Dolores", "El Espinal", "Falán", "Flandes", "Fresno", "Guamo", "Herveo", "Honda", "Ibagué", "Icononzo", "Lérida", "Líbano", "Mariquita", "Melgar", "Murillo", "Natagaima", "Ortega", "Palocabildo", "Piedras", "Planadas", "Prado", "Purificación", "Rioblanco", "Roncesvalles", "Rovira", "Saldaña", "San Antonio", "San Luis", "Santa Isabel", "Suárez", "Valle de San Juan", "Venadillo", "Villahermosa", "Villarrica", "Alcalá", "Andalucía", "Ansermanuevo", "Argelia", "Bolívar", "Buenaventura", "Buga", "Bugalagrande", "Caicedonia", "Cali", "Calima", "Candelaria", "Cartago", "Dagua", "El Águila", "El Cairo", "El Cerrito", "El Dovio", "Florida", "Ginebra", "Guacarí", "Jamundí", "La Cumbre", "La Unión", "La Victoria", "Obando", "Palmira", "Pradera", "Restrepo", "Riofrío", "Roldanillo", "San Pedro", "Sevilla", "Toro", "Trujillo", "Tuluá", "Ulloa", "Versalles", "Vijes", "Yotoco", "Yumbo", "Zarzal", "Carurú", "Mitú", "Taraira", "Cumaribo", "La Primavera", "Puerto Carreño", "Santa Rosalía"];
+
+        // Normalizar texto para comparar (quitar tildes y pasar a minúsculas)
+        function normalizeText(text) {
+            return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+        }
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = `msg ${sender}`;
+            div.innerHTML = text; // Allow HTML for strong labels
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function validateInput(val) {
+            if (!val) {
+                return `Vaya, parece que no has escrito nada. Por favor, indícame tu ${labels[currentState]} para continuar.`;
+            }
+
+            switch (currentState) {
+                case 0: // Name: at least two words
+                    if (val.split(' ').length < 2) return "¡Uy! Por favor, ingresa tu nombre y apellido completos para ser más precisos.";
+                    break;
+                case 1: // ID: only numbers, 6-12 digits
+                    if (!/^\d{6,12}$/.test(val)) return "Lo siento, el número de documento debe contener solo números (entre 6 y 12 dígitos). ¿Podrías revisarlo?";
+                    break;
+                case 4: // Email: regex
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) return "¡Oh! Ese formato de correo no parece correcto (ejemplo: usuario@correo.com). ¿Podrías intentarlo de nuevo?";
+                    break;
+                case 5: // Phone: 10 digits
+                    if (!/^\d{10}$/.test(val)) return "Hmm, el número de teléfono debe tener 10 dígitos. Por favor, asegúrate de escribirlo correctamente.";
+                    break;
+                case 2: // Departamento: Must be one of the 32
+                    const normalizedInput = normalizeText(val);
+                    const found = departamentosColombia.some(d => normalizeText(d) === normalizedInput);
+                    if (!found) return "Lo siento, no reconozco ese Departamento en Colombia. ¿Podrías verificar que esté bien escrito? (Ej: Antioquia, Cundinamarca, Valle del Cauca...)";
+                    break;
+                case 3: // Ciudad: Must be in the list of 1102 municipalities
+                    const normalizedCity = normalizeText(val);
+                    const foundCity = municipiosColombia.some(c => normalizeText(c) === normalizedCity);
+                    if (!foundCity) return "¡Lo siento! No parece ser una ciudad o municipio válido de Colombia. Por favor, asegúrate de escribir el nombre correctamente.";
+                    break;
+                case 6:
+                    if (val.length < 3) return `Esa información parece muy corta. Por favor, escribe tu ${labels[currentState]} completo.`;
+                    break;
+            }
+            return null; // Valid
+        }
+
+        function handleChat() {
+            const val = userInput.value.trim();
+            const error = validateInput(val);
+
+            if (error) {
+                alert(`¡Lo sentimos! 💡\n${error}`);
+                // Optional: Add bot message explaining error instead of just alert
+                addMessage(`<em>${error}</em>`, 'bot');
+                return;
+            }
+
+            // Save data
+            saveData(val);
+
+            // Add user message
+            addMessage(val, 'user');
+            userInput.value = '';
+
+            // Loading effect
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'msg bot';
+            loadingDiv.innerHTML = "Escribiendo...";
+            chatMessages.appendChild(loadingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Transition logic
+            setTimeout(() => {
+                chatMessages.removeChild(loadingDiv);
+                if (currentState < 6) {
+                    addMessage(questions[currentState], 'bot');
+                    currentState++;
+                } else if (currentState === 6) {
+                    addMessage(questions[6], 'bot');
+                    addSummary();
+                    currentState++;
+                    userInput.disabled = true;
+                    btnSend.disabled = true;
+                    userInput.placeholder = "Registro finalizado";
+                }
+            }, 1000);
+        }
+
+        function saveData(val) {
+            switch (currentState) {
+                case 0: userData.name = val; break;
+                case 1: userData.id = val; break;
+                case 2: userData.dept = val; break;
+                case 3: userData.city = val; break;
+                case 4: userData.email = val; break;
+                case 5: userData.phone = val; break;
+                case 6: userData.address = val; break;
+            }
+        }
+
+        function addSummary() {
+            setTimeout(() => {
+                const summary = `
+                    <div style="font-size: 0.8rem; border-top: 1px solid #ccc; margin-top: 5px; padding-top: 5px;">
+                        <strong>Resumen del Registro:</strong><br>
+                        👤 ${userData.name}<br>
+                        🪪 ID: ${userData.id}<br>
+                        📍 ${userData.city}, ${userData.dept}<br>
+                        📧 ${userData.email}<br>
+                        📞 ${userData.phone}<br>
+                        🏠 ${userData.address}
+                    </div>
+                `;
+                addMessage(summary, 'bot');
+            }, 800);
+        }
+
+        btnSend.addEventListener('click', handleChat);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleChat();
+        });
+
+    </script>
+</body>
+
+</html>
